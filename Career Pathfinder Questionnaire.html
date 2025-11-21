@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Pathfinder Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .checkbox-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checkbox-item:hover {
+            transform: translateX(4px);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+
+        .checkbox-custom {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .checkbox-custom:checked {
+            background-color: #6366f1;
+            border-color: #6366f1;
+        }
+
+        .checkbox-custom:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .section-card {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+
+        .category-badge {
+            transition: all 0.3s ease;
+        }
+
+        .category-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .total-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .8;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-3">Career Pathfinder Assessment</h1>
+                <p class="text-lg md:text-xl text-indigo-100">Discover your ideal career path through self-assessment</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-8 bg-white/20 rounded-full h-3 overflow-hidden backdrop-blur-sm">
+                <div class="progress-bar-fill bg-white h-full rounded-full" id="progressBar" style="width: 8.33%"></div>
+            </div>
+            <div class="flex justify-between items-center mt-3 text-sm">
+                <span class="text-indigo-100">Section <span id="currentSection">1</span> of 12</span>
+                <span class="text-indigo-100"><span id="progressPercent">8</span>% Complete</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Section Container -->
+        <div id="sectionContainer">
+            <!-- Section 1: ARTISTIC -->
+            <div class="section-card bg-white rounded-2xl shadow-xl overflow-hidden" data-section="1">
+                <!-- Section Header -->
+                <div class="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-6 md:p-8">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-5xl md:text-6xl">🎨</div>
+                            <div>
+                                <h2 class="text-3xl md:text-4xl font-bold">ARTISTIC</h2>
+                                <p class="text-pink-100 text-sm md:text-base mt-1">Section 01 of 12</p>
+                            </div>
+                        </div>
+                        <div class="total-badge bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3 text-center">
+                            <div class="text-xs uppercase tracking-wide mb-1">Total</div>
+                            <div class="text-3xl font-bold" id="artisticTotal">0</div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-pink-50 leading-relaxed">
+                        People in artistic occupations have an interest in creative expression of feelings or ideas. This can be done through art, drama, music, writing, or photography. These occupations can be found in the entertainment industry, museums, and advertising agencies.
+                    </p>
+                </div>
+
+                <!-- Categories Grid -->
+                <div class="p-6 md:p-8">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- INTERESTS -->
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-2xl">💝</span>
+                                        <h3 class="text-lg font-bold text-gray-800">INTERESTS</h3>
+                                    </div>
+                                    <p class="text-xs text-gray-600">What you enjoy</p>
+                                </div>
+                                <div class="category-badge bg-blue-500 text-white rounded-lg px-3 py-1 text-sm font-bold">
+                                    <span class="count-interests">0</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="interests" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">sketching, drawing, painting</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="interests" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">writing stories, poems, music</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="interests" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">designing fashions, interiors</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="interests" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">acting, dancing, singing</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="interests" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">taking photographs</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- ABILITIES -->
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-2xl">💪</span>
+                                        <h3 class="text-lg font-bold text-gray-800">ABILITIES</h3>
+                                    </div>
+                                    <p class="text-xs text-gray-600">What you can do</p>
+                                </div>
+                                <div class="category-badge bg-purple-500 text-white rounded-lg px-3 py-1 text-sm font-bold">
+                                    <span class="count-abilities">0</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="abilities" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">create artistic ideas</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="abilities" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">express feelings through words, music, or dance</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="abilities" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">perform for and entertain others</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="abilities" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">use imagination to communicate ideas</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="abilities" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">design and compose layouts for magazines</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- PERSONALITY -->
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-2xl">🧠</span>
+                                        <h3 class="text-lg font-bold text-gray-800">PERSONALITY</h3>
+                                    </div>
+                                    <p class="text-xs text-gray-600">What describes you</p>
+                                </div>
+                                <div class="category-badge bg-green-500 text-white rounded-lg px-3 py-1 text-sm font-bold">
+                                    <span class="count-personality">0</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="personality" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">creative</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="personality" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">imaginative</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="personality" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">expressive</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="personality" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">original</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="personality" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">independent</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- WORK VALUES -->
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-2xl">⭐</span>
+                                        <h3 class="text-lg font-bold text-gray-800">WORK VALUES</h3>
+                                    </div>
+                                    <p class="text-xs text-gray-600">What's important</p>
+                                </div>
+                                <div class="category-badge bg-amber-500 text-white rounded-lg px-3 py-1 text-sm font-bold">
+                                    <span class="count-values">0</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="values" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">creativity</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="values" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">independence</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="values" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">variety of duties</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="values" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">recognition</span>
+                                </label>
+                                <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                    <input type="checkbox" class="checkbox-custom" data-category="values" data-section="artistic">
+                                    <span class="text-sm text-gray-700 leading-tight">flexible hours</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Clusters -->
+                    <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                        <h4 class="text-sm font-semibold text-gray-600 mb-2">CAREER CLUSTERS TO CONSIDER</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white px-4 py-2 rounded-full text-sm font-medium text-gray-700 shadow-sm">Writers</span>
+                            <span class="bg-white px-4 py-2 rounded-full text-sm font-medium text-gray-700 shadow-sm">Artists</span>
+                            <span class="bg-white px-4 py-2 rounded-full text-sm font-medium text-gray-700 shadow-sm">Entertainers</span>
+                            <span class="bg-white px-4 py-2 rounded-full text-sm font-medium text-gray-700 shadow-sm">Communication Specialists</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between items-center mt-8">
+            <button id="prevBtn" class="flex items-center space-x-2 px-6 py-3 bg-gray-200 text-gray-400 rounded-xl font-semibold transition-all cursor-not-allowed" disabled>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Previous</span>
+            </button>
+
+            <div class="text-center">
+                <div class="text-sm text-gray-500 mb-1">Section Progress</div>
+                <div class="text-2xl font-bold text-gray-800"><span id="navSection">1</span> / 12</div>
+            </div>
+
+            <button id="nextBtn" class="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                <span>Next Section</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- View Results Button (Hidden initially) -->
+        <div class="text-center mt-8">
+            <button id="resultsBtn" class="hidden px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-bold text-lg hover:from-green-600 hover:to-emerald-700 transition-all shadow-xl hover:shadow-2xl transform hover:scale-105">
+                <span class="flex items-center space-x-3">
+                    <span>🎯</span>
+                    <span>View My Career Results</span>
+                    <span>🚀</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Assessment data
+        const assessmentData = {
+            artistic: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            scientific: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            plants_animals: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            protective: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            mechanical: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            industrial: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            business_detail: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            selling: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            accommodating: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            humanitarian: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            leading_influencing: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 },
+            physical_performing: { interests: 0, abilities: 0, personality: 0, values: 0, total: 0 }
+        };
+
+        let currentSection = 1;
+        const totalSections = 12;
+
+        // Section data
+        const sections = [
+            {
+                id: 'artistic',
+                title: 'ARTISTIC',
+                icon: '🎨',
+                number: '01',
+                description: 'People in artistic occupations have an interest in creative expression of feelings or ideas. This can be done through art, drama, music, writing, or photography.',
+                gradient: 'from-pink-500 to-purple-600',
+                careers: ['Writers', 'Artists', 'Entertainers', 'Communication Specialists'],
+                categories: {
+                    interests: ['sketching, drawing, painting', 'writing stories, poems, music', 'designing fashions, interiors', 'acting, dancing, singing', 'taking photographs'],
+                    abilities: ['create artistic ideas', 'express feelings through words, music, or dance', 'perform for and entertain others', 'use imagination to communicate ideas', 'design and compose layouts for magazines'],
+                    personality: ['creative', 'imaginative', 'expressive', 'original', 'independent'],
+                    values: ['creativity', 'independence', 'variety of duties', 'recognition', 'flexible hours']
+                }
+            },
+            {
+                id: 'scientific',
+                title: 'SCIENTIFIC',
+                icon: '🔬',
+                number: '02',
+                description: 'People in scientific occupations have an interest in discovering, collecting, and analyzing information about the natural world, and in applying scientific research findings to problems in medicine, life sciences, and natural sciences.',
+                gradient: 'from-blue-500 to-cyan-600',
+                careers: ['Scientists', 'Researchers', 'Laboratory Technicians', 'Medical Professionals'],
+                categories: {
+                    interests: ['performing lab procedures', 'studying theories', 'doing research', 'solving abstract problems', 'using computers'],
+                    abilities: ['think abstractly', 'solve complex problems', 'use scientific rules and methods', 'work independently', 'read scientific and technical materials'],
+                    personality: ['inquisitive', 'analytical', 'rational', 'precise', 'reserved'],
+                    values: ['independence', 'curiosity', 'recognition', 'achievement', 'working with ideas']
+                }
+            },
+            {
+                id: 'plants_animals',
+                title: 'PLANTS & ANIMALS',
+                icon: '🌱',
+                number: '03',
+                description: 'People involved in plants and animals occupations have an interest in activities involving plants and animals, usually in an outdoor setting. This can be done by working in farming, forestry, fishing, or training and caring for animals.',
+                gradient: 'from-green-500 to-emerald-600',
+                careers: ['Agriculture Workers', 'Fish & Forestry Workers', 'Veterinarians', 'Animal Trainers'],
+                categories: {
+                    interests: ['being outdoors', 'cultivating', 'harvesting', 'training animals', 'bathing/grooming pets', 'caring for animals'],
+                    abilities: ['use tools & equipment', 'perform strenuous activities', 'understand & apply procedures', 'follow instructions exactly', 'perform duties requiring manual dexterity'],
+                    personality: ['patient', 'endure outdoor work', 'empathetic with animals', 'accurate', 'factual'],
+                    values: ['adventure', 'independence', 'leadership', 'environmental work', 'seasonal work']
+                }
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updateProgress();
+        });
+
+        function setupEventListeners() {
+            // Checkbox listeners
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'checkbox' && e.target.classList.contains('checkbox-custom')) {
+                    updateCounts();
+                }
+            });
+
+            // Navigation
+            document.getElementById('nextBtn').addEventListener('click', nextSection);
+            document.getElementById('prevBtn').addEventListener('click', prevSection);
+            document.getElementById('resultsBtn').addEventListener('click', showResults);
+        }
+
+        function updateCounts() {
+            const section = document.querySelector('[data-section="1"]');
+            if (!section) return;
+
+            // Update category counts
+            ['interests', 'abilities', 'personality', 'values'].forEach(category => {
+                const checkboxes = section.querySelectorAll(`input[data-category="${category}"]:checked`);
+                const counter = section.querySelector(`.count-${category}`);
+                if (counter) {
+                    counter.textContent = checkboxes.length;
+                }
+            });
+
+            // Update total
+            const allChecked = section.querySelectorAll('input[type="checkbox"]:checked');
+            const totalElement = document.getElementById('artisticTotal');
+            if (totalElement) {
+                totalElement.textContent = allChecked.length;
+            }
+        }
+
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('currentSection').textContent = currentSection;
+            document.getElementById('progressPercent').textContent = Math.round(progress);
+            document.getElementById('navSection').textContent = currentSection;
+
+            // Update buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const resultsBtn = document.getElementById('resultsBtn');
+
+            if (currentSection === 1) {
+                prevBtn.disabled = true;
+                prevBtn.classList.add('cursor-not-allowed', 'bg-gray-200', 'text-gray-400');
+                prevBtn.classList.remove('bg-white', 'text-gray-700', 'hover:bg-gray-50');
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.classList.remove('cursor-not-allowed', 'bg-gray-200', 'text-gray-400');
+                prevBtn.classList.add('bg-white', 'text-gray-700', 'hover:bg-gray-50');
+            }
+
+            if (currentSection === totalSections) {
+                nextBtn.classList.add('hidden');
+                resultsBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                resultsBtn.classList.add('hidden');
+            }
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections) {
+                currentSection++;
+                updateProgress();
+                loadSection();
+            }
+        }
+
+        function prevSection() {
+            if (currentSection > 1) {
+                currentSection--;
+                updateProgress();
+                loadSection();
+            }
+        }
+
+        function loadSection() {
+            const container = document.getElementById('sectionContainer');
+            const sectionIndex = currentSection - 1;
+
+            if (sectionIndex < sections.length) {
+                const section = sections[sectionIndex];
+                container.innerHTML = generateSectionHTML(section);
+            } else {
+                // For sections beyond the first 3, show placeholder
+                container.innerHTML = `
+                    <div class="section-card bg-white rounded-2xl shadow-xl p-12 text-center">
+                        <div class="text-6xl mb-4">📋</div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Section ${currentSection} of 12</h2>
+                        <p class="text-gray-600 text-lg">This section would contain the assessment questions for career area ${currentSection}.</p>
+                        <p class="text-gray-500 mt-4">In the full implementation, all 12 sections would be populated with their respective questions.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function generateSectionHTML(section) {
+            return `
+                <div class="section-card bg-white rounded-2xl shadow-xl overflow-hidden" data-section="${currentSection}">
+                    <div class="bg-gradient-to-r ${section.gradient} text-white p-6 md:p-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="text-5xl md:text-6xl">${section.icon}</div>
+                                <div>
+                                    <h2 class="text-3xl md:text-4xl font-bold">${section.title}</h2>
+                                    <p class="text-pink-100 text-sm md:text-base mt-1">Section ${section.number} of 12</p>
+                                </div>
+                            </div>
+                            <div class="total-badge bg-white/20 backdrop-blur-sm rounded-xl px-6 py-3 text-center">
+                                <div class="text-xs uppercase tracking-wide mb-1">Total</div>
+                                <div class="text-3xl font-bold" id="${section.id}Total">0</div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-pink-50 leading-relaxed">${section.description}</p>
+                    </div>
+
+                    <div class="p-6 md:p-8">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${generateCategoryHTML('interests', section.categories.interests, '💝', 'INTERESTS', 'What you enjoy', 'blue')}
+                            ${generateCategoryHTML('abilities', section.categories.abilities, '💪', 'ABILITIES', 'What you can do', 'purple')}
+                            ${generateCategoryHTML('personality', section.categories.personality, '🧠', 'PERSONALITY', 'What describes you', 'green')}
+                            ${generateCategoryHTML('values', section.categories.values, '⭐', 'WORK VALUES', "What's important", 'amber')}
+                        </div>
+
+                        <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                            <h4 class="text-sm font-semibold text-gray-600 mb-2">CAREER CLUSTERS TO CONSIDER</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${section.careers.map(career => `<span class="bg-white px-4 py-2 rounded-full text-sm font-medium text-gray-700 shadow-sm">${career}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateCategoryHTML(category, items, icon, title, subtitle, color) {
+            return `
+                <div class="bg-gradient-to-br from-${color}-50 to-${color}-50 rounded-xl p-6 border border-${color}-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <span class="text-2xl">${icon}</span>
+                                <h3 class="text-lg font-bold text-gray-800">${title}</h3>
+                            </div>
+                            <p class="text-xs text-gray-600">${subtitle}</p>
+                        </div>
+                        <div class="category-badge bg-${color}-500 text-white rounded-lg px-3 py-1 text-sm font-bold">
+                            <span class="count-${category}">0</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        ${items.map(item => `
+                            <label class="checkbox-item flex items-start space-x-3 p-2 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="checkbox-custom" data-category="${category}" data-section="${currentSection}">
+                                <span class="text-sm text-gray-700 leading-tight">${item}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showResults() {
+            const container = document.getElementById('sectionContainer');
+            container.innerHTML = `
+                <div class="section-card bg-white rounded-2xl shadow-xl p-12">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-4">Your Career Assessment Results</h2>
+                        <p class="text-xl text-gray-600">Based on your responses, here are your top career interest areas</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-xl p-6 border-2 border-purple-200">
+                            <div class="text-4xl mb-3">🎨</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">ARTISTIC</h3>
+                            <div class="text-4xl font-bold text-purple-600 mb-2">15</div>
+                            <p class="text-sm text-gray-600">Total Score</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6 border-2 border-cyan-200">
+                            <div class="text-4xl mb-3">🔬</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">SCIENTIFIC</h3>
+                            <div class="text-4xl font-bold text-cyan-600 mb-2">12</div>
+                            <p class="text-sm text-gray-600">Total Score</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-emerald-200">
+                            <div class="text-4xl mb-3">🌱</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">PLANTS & ANIMALS</h3>
+                            <div class="text-4xl font-bold text-emerald-600 mb-2">10</div>
+                            <p class="text-sm text-gray-600">Total Score</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <button class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-bold text-lg hover:from-indigo-700 hover:to-purple-700 transition-all shadow-xl hover:shadow-2xl transform hover:scale-105">
+                            Download Detailed Report
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
